@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MBLima Holding — Holding de Participações em Saúde, Ciências da Vida e Tecnologia</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect x='14' y='14' width='72' height='72' rx='9' fill='none' stroke='%23B6894C' stroke-width='7'/><rect x='28' y='58' width='7' height='12' fill='%23B6894C'/><rect x='38' y='50' width='7' height='20' fill='%23B6894C'/><rect x='48' y='42' width='7' height='28' fill='%23B6894C'/><rect x='58' y='34' width='7' height='36' fill='%23B6894C'/><rect x='68' y='26' width='7' height='44' fill='%23B6894C'/></svg>">
+<meta name="description" content="MBLima Holding é uma holding familiar de participações que investe e desenvolve negócios em saúde, ciências da vida e tecnologia. Controladora de Ita Clínica, Ita Vita e Vesália.">
+<meta name="author" content="MBLima Holding">
+<meta property="og:title" content="MBLima Holding — Holding de Participações">
+<meta property="og:description" content="Investimos e construímos empresas de impacto em saúde, ciências da vida e tecnologia.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#15110D;
+    --ink-2:#1F1A14;
+    --ink-3:#2A241C;
+    --ivory:#F6F0E4;
+    --paper:#FBF7EE;
+    --gold:#B6894C;
+    --gold-soft:#CDA873;
+    --muted:#8C8270;
+    --muted-dark:#A99E88;
+    --line:rgba(182,137,76,.22);
+    --line-light:rgba(21,17,13,.10);
+    --serif:'Fraunces',Georgia,serif;
+    --sans:'Instrument Sans',-apple-system,sans-serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:var(--sans);
+    background:var(--paper);
+    color:var(--ink);
+    -webkit-font-smoothing:antialiased;
+    line-height:1.65;
+    overflow-x:hidden;
+  }
+  .wrap{max-width:1180px;margin:0 auto;padding:0 32px}
+  a{color:inherit;text-decoration:none}
+  h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.12;letter-spacing:-.01em}
+  .eyebrow{
+    font-size:12px;letter-spacing:.28em;text-transform:uppercase;
+    color:var(--gold);font-weight:600;display:inline-block;
+  }
+
+  /* ---------- NAV ---------- */
+  nav{
+    position:fixed;top:0;left:0;right:0;z-index:50;
+    background:rgba(21,17,13,.0);transition:background .35s,backdrop-filter .35s,border-color .35s;
+    border-bottom:1px solid transparent;
+  }
+  nav.scrolled{background:rgba(21,17,13,.92);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+  .nav-in{display:flex;align-items:center;justify-content:space-between;height:78px}
+  .brand{display:flex;align-items:center;gap:13px;color:var(--ivory)}
+  .brand .mark{width:34px;height:34px;flex-shrink:0}
+  .brand-txt{display:flex;flex-direction:column;line-height:1}
+  .brand-txt b{font-family:var(--serif);font-size:20px;font-weight:600;letter-spacing:.02em}
+  .brand-txt span{font-size:9.5px;letter-spacing:.34em;color:var(--gold-soft);margin-top:4px;text-transform:uppercase}
+  .nav-links{display:flex;gap:38px;align-items:center}
+  .nav-links a{color:var(--ivory);font-size:14px;opacity:.78;transition:opacity .2s}
+  .nav-links a:hover{opacity:1}
+  .nav-cta{
+    border:1px solid var(--gold);color:var(--gold-soft);
+    padding:10px 20px;border-radius:2px;font-size:13px;letter-spacing:.04em;
+    transition:background .25s,color .25s;
+  }
+  .nav-cta:hover{background:var(--gold);color:var(--ink)}
+  .burger{display:none;background:none;border:none;color:var(--ivory);cursor:pointer}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    background:var(--ink);color:var(--ivory);
+    min-height:100vh;display:flex;align-items:center;position:relative;overflow:hidden;
+    padding:120px 0 80px;
+  }
+  .hero::before{
+    content:"";position:absolute;inset:0;
+    background:
+      radial-gradient(900px 600px at 78% 18%,rgba(182,137,76,.18),transparent 60%),
+      radial-gradient(700px 500px at 12% 88%,rgba(182,137,76,.08),transparent 55%);
+  }
+  .hero::after{
+    content:"";position:absolute;inset:0;opacity:.4;
+    background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
+    background-size:84px 84px;
+    -webkit-mask-image:radial-gradient(ellipse at 70% 40%,black,transparent 75%);
+    mask-image:radial-gradient(ellipse at 70% 40%,black,transparent 75%);
+  }
+  .hero-in{position:relative;z-index:2;max-width:880px}
+  .hero .eyebrow{opacity:0;animation:rise .9s .1s forwards}
+  .hero h1{
+    font-size:clamp(42px,6.6vw,86px);margin:22px 0 28px;font-weight:400;
+    opacity:0;animation:rise 1s .25s forwards;
+  }
+  .hero h1 i{font-style:italic;color:var(--gold-soft)}
+  .hero p.lead{
+    font-size:clamp(17px,2vw,21px);color:var(--muted-dark);max-width:620px;
+    opacity:0;animation:rise 1s .42s forwards;
+  }
+  .hero-actions{display:flex;gap:18px;margin-top:42px;flex-wrap:wrap;opacity:0;animation:rise 1s .58s forwards}
+  .btn{
+    display:inline-flex;align-items:center;gap:10px;padding:15px 30px;border-radius:2px;
+    font-size:14px;font-weight:500;letter-spacing:.03em;transition:transform .2s,background .25s,color .25s;
+  }
+  .btn-primary{background:var(--gold);color:var(--ink)}
+  .btn-primary:hover{transform:translateY(-2px);background:var(--gold-soft)}
+  .btn-ghost{border:1px solid var(--line);color:var(--ivory)}
+  .btn-ghost:hover{border-color:var(--gold);color:var(--gold-soft)}
+  .hero-foot{
+    position:absolute;bottom:34px;left:0;right:0;z-index:2;
+    border-top:1px solid var(--line);padding-top:22px;
+    opacity:0;animation:rise 1s .8s forwards;
+  }
+  .hero-foot .wrap{display:flex;gap:48px;flex-wrap:wrap;font-size:13px;color:var(--muted-dark)}
+  .hero-foot b{color:var(--ivory);font-family:var(--serif);font-size:15px;font-weight:500}
+
+  @keyframes rise{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:translateY(0)}}
+
+  /* ---------- SECTION SHELL ---------- */
+  section{padding:118px 0}
+  .sec-head{max-width:680px;margin-bottom:64px}
+  .sec-head h2{font-size:clamp(30px,4vw,48px);margin:18px 0 0;font-weight:400}
+  .sec-head h2 i{font-style:italic;color:var(--gold)}
+  .reveal{opacity:0;transform:translateY(34px);transition:opacity .8s cubic-bezier(.16,1,.3,1),transform .8s cubic-bezier(.16,1,.3,1)}
+  .reveal.in{opacity:1;transform:none}
+
+  /* ---------- SOBRE ---------- */
+  .about{background:var(--paper)}
+  .about-grid{display:grid;grid-template-columns:1.15fr 1fr;gap:80px;align-items:start}
+  .about-grid p{font-size:17px;color:#4A4338;margin-bottom:22px}
+  .about-grid p.big{font-family:var(--serif);font-size:clamp(20px,2.4vw,27px);color:var(--ink);line-height:1.45;margin-bottom:30px}
+  .pillars{border-left:2px solid var(--gold);padding-left:30px;display:flex;flex-direction:column;gap:30px}
+  .pillars h4{font-family:var(--serif);font-size:19px;font-weight:600;margin-bottom:6px}
+  .pillars span{font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);display:block;margin-bottom:10px}
+  .pillars p{font-size:14.5px;color:var(--muted)}
+
+  /* ---------- PORTFÓLIO ---------- */
+  .portfolio{background:var(--ink);color:var(--ivory)}
+  .portfolio .eyebrow{color:var(--gold-soft)}
+  .portfolio .sec-head h2 i{color:var(--gold-soft)}
+  .pf-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+  .pf-card{
+    border:1px solid var(--line);border-radius:4px;padding:42px 34px;
+    background:linear-gradient(180deg,rgba(255,255,255,.025),transparent);
+    display:flex;flex-direction:column;min-height:380px;
+    transition:transform .35s,border-color .35s,background .35s;position:relative;overflow:hidden;
+  }
+  .pf-card:hover{transform:translateY(-6px);border-color:var(--gold);background:linear-gradient(180deg,rgba(182,137,76,.08),transparent)}
+  .pf-tag{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-soft);font-weight:600}
+  .pf-card h3{font-size:28px;margin:20px 0 6px;font-weight:500}
+  .pf-card .ctrl{font-size:12px;color:var(--muted-dark);letter-spacing:.12em;text-transform:uppercase;margin-bottom:22px}
+  .pf-card p{font-size:14.5px;color:var(--muted-dark);flex:1}
+  .pf-card .seg{margin-top:24px;padding-top:20px;border-top:1px solid var(--line);font-size:13px;color:var(--gold-soft);display:flex;align-items:center;gap:9px}
+  .pf-num{position:absolute;top:24px;right:30px;font-family:var(--serif);font-size:54px;color:rgba(182,137,76,.14);font-weight:600}
+
+  /* ---------- TESE ---------- */
+  .thesis{background:var(--paper)}
+  .thesis-top{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:end;margin-bottom:70px}
+  .thesis-top p{font-size:17px;color:#4A4338}
+  .crit{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line-light);border:1px solid var(--line-light)}
+  .crit-item{background:var(--paper);padding:38px 30px}
+  .crit-item .n{font-family:var(--serif);font-size:15px;color:var(--gold);font-weight:600;letter-spacing:.1em}
+  .crit-item h4{font-family:var(--serif);font-size:21px;font-weight:500;margin:16px 0 10px}
+  .crit-item p{font-size:14px;color:var(--muted)}
+  .sectors{display:flex;flex-wrap:wrap;gap:12px;margin-top:54px}
+  .chip{
+    border:1px solid var(--line);color:#5A5244;padding:11px 22px;border-radius:40px;
+    font-size:13.5px;letter-spacing:.02em;transition:background .25s,color .25s,border-color .25s;
+  }
+  .chip:hover{background:var(--ink);color:var(--ivory);border-color:var(--ink)}
+
+  /* ---------- NÚMEROS ---------- */
+  .stats{background:var(--ink-2);color:var(--ivory);padding:90px 0}
+  .stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:40px;text-align:center}
+  .stat .v{font-family:var(--serif);font-size:clamp(40px,5vw,62px);color:var(--gold-soft);font-weight:500;line-height:1}
+  .stat .l{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted-dark);margin-top:14px}
+
+  /* ---------- GOVERNANÇA ---------- */
+  .gov{background:var(--paper)}
+  .gov-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:80px;align-items:center}
+  .gov-grid p{font-size:17px;color:#4A4338;margin-bottom:22px}
+  .gov-list{list-style:none;display:flex;flex-direction:column;gap:2px;border-top:1px solid var(--line-light)}
+  .gov-list li{
+    display:flex;justify-content:space-between;align-items:center;gap:24px;
+    padding:24px 4px;border-bottom:1px solid var(--line-light);
+  }
+  .gov-list .who{font-family:var(--serif);font-size:19px;font-weight:500}
+  .gov-list .role{font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);text-align:right}
+
+  /* ---------- CONTATO ---------- */
+  .contact{background:var(--ink);color:var(--ivory)}
+  .contact .eyebrow{color:var(--gold-soft)}
+  .ct-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px}
+  .ct-grid h2{font-size:clamp(30px,4vw,48px);font-weight:400;margin:18px 0 26px}
+  .ct-grid h2 i{font-style:italic;color:var(--gold-soft)}
+  .ct-grid .lead{color:var(--muted-dark);font-size:17px;margin-bottom:40px}
+  .ct-info{display:flex;flex-direction:column;gap:26px}
+  .ct-info .row span{display:block;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-soft);margin-bottom:7px}
+  .ct-info .row b{font-family:var(--serif);font-size:18px;font-weight:500;color:var(--ivory)}
+  .ct-info .row p{color:var(--muted-dark);font-size:15px}
+  .form{display:flex;flex-direction:column;gap:18px}
+  .form label{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold-soft)}
+  .form input,.form textarea{
+    background:rgba(255,255,255,.03);border:1px solid var(--line);color:var(--ivory);
+    padding:14px 16px;border-radius:3px;font-family:var(--sans);font-size:15px;width:100%;
+    transition:border-color .25s;
+  }
+  .form input:focus,.form textarea:focus{outline:none;border-color:var(--gold)}
+  .form textarea{resize:vertical;min-height:120px}
+  .form .field{display:flex;flex-direction:column;gap:8px}
+  .form button{
+    margin-top:8px;background:var(--gold);color:var(--ink);border:none;padding:16px;
+    border-radius:3px;font-family:var(--sans);font-weight:600;font-size:14px;letter-spacing:.04em;
+    cursor:pointer;transition:background .25s;
+  }
+  .form button:hover{background:var(--gold-soft)}
+
+  /* ---------- FOOTER ---------- */
+  footer{background:#0F0C09;color:var(--muted-dark);padding:70px 0 40px;font-size:14px}
+  .ft-top{display:flex;justify-content:space-between;gap:50px;flex-wrap:wrap;padding-bottom:44px;border-bottom:1px solid var(--line)}
+  .ft-brand{display:flex;align-items:center;gap:14px;color:var(--ivory)}
+  .ft-brand .mark{width:38px;height:38px}
+  .ft-brand b{font-family:var(--serif);font-size:22px;font-weight:600}
+  .ft-brand span{font-size:9.5px;letter-spacing:.32em;color:var(--gold-soft);text-transform:uppercase;display:block;margin-top:4px}
+  .ft-cols{display:flex;gap:70px;flex-wrap:wrap}
+  .ft-col h5{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-soft);margin-bottom:18px}
+  .ft-col a,.ft-col p{display:block;color:var(--muted-dark);margin-bottom:11px;transition:color .2s}
+  .ft-col a:hover{color:var(--gold-soft)}
+  .ft-legal{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap;padding-top:34px;font-size:12.5px;color:#6B6253}
+  .ft-legal a:hover{color:var(--gold-soft)}
+
+  @media(max-width:900px){
+    .nav-links{display:none}
+    .burger{display:block}
+    .about-grid,.thesis-top,.gov-grid,.ct-grid{grid-template-columns:1fr;gap:48px}
+    .pf-grid,.crit,.stats-grid{grid-template-columns:1fr}
+    .crit-item{border-bottom:1px solid var(--line-light)}
+    .stats-grid{gap:48px}
+    section{padding:84px 0}
+    .wrap{padding:0 22px}
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ NAV ============ -->
+<nav id="nav">
+  <div class="wrap nav-in">
+    <a href="#" class="brand">
+      <svg class="mark" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <rect x="16" y="16" width="68" height="68" rx="8" fill="none" stroke="#CDA873" stroke-width="3"/><rect x="29" y="58" width="6" height="12" fill="#CDA873"/><rect x="38" y="51" width="6" height="19" fill="#CDA873"/><rect x="47" y="44" width="6" height="26" fill="#CDA873"/><rect x="56" y="37" width="6" height="33" fill="#CDA873"/><rect x="65" y="30" width="6" height="40" fill="#B6894C"/>
+      </svg>
+      <span class="brand-txt"><b>MBLima</b><span>Holding</span></span>
+    </a>
+    <div class="nav-links">
+      <a href="#sobre">Sobre</a>
+      <a href="#portfolio">Portfólio</a>
+      <a href="#tese">Tese de Investimento</a>
+      <a href="#governanca">Governança</a>
+      <a href="#contato" class="nav-cta">Fale com a holding</a>
+    </div>
+    <button class="burger" aria-label="Menu" onclick="document.querySelectorAll('.nav-links')[0].style.display='flex'">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+    </button>
+  </div>
+</nav>
+
+<!-- ============ HERO ============ -->
+<header class="hero">
+  <div class="wrap hero-in">
+    <span class="eyebrow">Holding de Participações · Fortaleza · Brasil</span>
+    <h1>Construímos e investimos em empresas que <i>cuidam da vida</i>.</h1>
+    <p class="lead">A MBLima Holding é uma controladora de participações de origem familiar, com atuação multimercado em saúde, ciências da vida e tecnologia. Operamos negócios próprios e buscamos novas oportunidades de investimento e aquisição.</p>
+    <div class="hero-actions">
+      <a href="#portfolio" class="btn btn-primary">Conheça o portfólio
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+      <a href="#tese" class="btn btn-ghost">Tese de investimento</a>
+    </div>
+  </div>
+  <div class="hero-foot">
+    <div class="wrap">
+      <div><b>3</b> empresas controladas</div>
+      <div><b>3</b> setores estratégicos</div>
+      <div><b>Multimercado</b> · saúde, ciências da vida, tecnologia</div>
+      <div><b>Capital familiar</b> · governança de longo prazo</div>
+    </div>
+  </div>
+</header>
+
+<!-- ============ SOBRE ============ -->
+<section class="about" id="sobre">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">A Holding</span>
+      <h2>Uma estrutura de capital pensada para <i>perpetuar negócios</i>.</h2>
+    </div>
+    <div class="about-grid">
+      <div class="reveal">
+        <p class="big">A MBLima Holding nasceu para organizar, proteger e expandir um conjunto de empresas que compartilham um propósito comum: gerar valor real em saúde e tecnologia.</p>
+        <p>Atuamos como controladora das participações societárias do grupo, concentrando a estratégia, a governança e a alocação de capital. Cada empresa investida opera de forma autônoma, com gestão especializada, enquanto a holding assegura disciplina financeira, visão de longo prazo e alinhamento entre os negócios.</p>
+        <p>Como investidora multimercado, mantemos um pipeline ativo de avaliação de novas oportunidades — participações minoritárias, controle de empresas em crescimento e parcerias estratégicas com fundadores que constroem soluções com impacto duradouro.</p>
+      </div>
+      <div class="reveal pillars">
+        <div>
+          <span>Pilar I</span>
+          <h4>Operação de excelência</h4>
+          <p>Negócios próprios geridos com padrão clínico e tecnológico de referência.</p>
+        </div>
+        <div>
+          <span>Pilar II</span>
+          <h4>Investimento disciplinado</h4>
+          <p>Capital paciente, alocado em setores resilientes e de alta relevância social.</p>
+        </div>
+        <div>
+          <span>Pilar III</span>
+          <h4>Governança familiar</h4>
+          <p>Continuidade entre gerações, com estrutura societária sólida e transparente.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PORTFÓLIO ============ -->
+<section class="portfolio" id="portfolio">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Empresas Controladas</span>
+      <h2>Um portfólio que une <i>cuidado e tecnologia</i>.</h2>
+    </div>
+    <div class="pf-grid">
+      <div class="pf-card reveal">
+        <span class="pf-num">01</span>
+        <span class="pf-tag">Saúde · Cirurgia Plástica</span>
+        <h3>Ita Clínica</h3>
+        <div class="ctrl">Empresa controlada</div>
+        <p>Centro de referência em cirurgia plástica estética e reparadora, com equipe médica especializada e padrão de segurança e resultado de excelência.</p>
+        <div class="seg">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M2 12h20"/></svg>
+          Saúde e bem-estar
+        </div>
+      </div>
+      <div class="pf-card reveal">
+        <span class="pf-num">02</span>
+        <span class="pf-tag">Saúde · Medicina Reprodutiva</span>
+        <h3>Ita Vita</h3>
+        <div class="ctrl">Empresa controlada</div>
+        <p>Medicina reprodutiva e reprodução humana assistida, dedicada a apoiar projetos de vida e família com tecnologia, ciência e acolhimento.</p>
+        <div class="seg">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-4.5-9-9a5 5 0 019-3 5 5 0 019 3c-2 4.5-9 9-9 9z"/></svg>
+          Ciências da vida
+        </div>
+      </div>
+      <div class="pf-card reveal">
+        <span class="pf-num">03</span>
+        <span class="pf-tag">Tecnologia · SaaS</span>
+        <h3>Vesália</h3>
+        <div class="ctrl">Empresa controlada</div>
+        <p>Plataforma SaaS de gestão para clínicas e operações de saúde, desenvolvida para elevar eficiência, governança de dados e experiência do paciente.</p>
+        <div class="seg">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8"/></svg>
+          Tecnologia e software
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TESE ============ -->
+<section class="thesis" id="tese">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Tese de Investimento</span>
+      <h2>Procuramos negócios para <i>investir e construir junto</i>.</h2>
+    </div>
+    <div class="thesis-top">
+      <p class="reveal">A MBLima Holding investe em empresas que resolvem problemas relevantes em saúde, ciências da vida e tecnologia aplicada. Buscamos times comprometidos, modelos de negócio com fundamentos sólidos e potencial real de escala.</p>
+      <p class="reveal">Atuamos com capital próprio e horizonte de longo prazo. Não somos um investidor de saída rápida: entramos para somar gestão, rede e disciplina financeira, contribuindo para a perenidade do negócio.</p>
+    </div>
+    <div class="crit reveal">
+      <div class="crit-item">
+        <span class="n">01</span>
+        <h4>Setores resilientes</h4>
+        <p>Saúde, longevidade, fertilidade, healthtech e software de gestão.</p>
+      </div>
+      <div class="crit-item">
+        <span class="n">02</span>
+        <h4>Fundadores fortes</h4>
+        <p>Times técnicos com profundo conhecimento do problema que resolvem.</p>
+      </div>
+      <div class="crit-item">
+        <span class="n">03</span>
+        <h4>Modelo sustentável</h4>
+        <p>Receita previsível, margens saudáveis e caminho claro de crescimento.</p>
+      </div>
+      <div class="crit-item">
+        <span class="n">04</span>
+        <h4>Sinergia com o grupo</h4>
+        <p>Potencial de integração com as empresas e a rede da holding.</p>
+      </div>
+    </div>
+    <div class="sectors reveal">
+      <span class="chip">Cirurgia & Estética Médica</span>
+      <span class="chip">Medicina Reprodutiva</span>
+      <span class="chip">Longevidade</span>
+      <span class="chip">Healthtech</span>
+      <span class="chip">SaaS de Gestão</span>
+      <span class="chip">Dados em Saúde</span>
+      <span class="chip">Serviços Clínicos</span>
+      <span class="chip">Inovação em Ciências da Vida</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ NÚMEROS ============ -->
+<section class="stats">
+  <div class="wrap">
+    <div class="stats-grid">
+      <div class="stat reveal"><div class="v">3</div><div class="l">Empresas controladas</div></div>
+      <div class="stat reveal"><div class="v">3</div><div class="l">Setores estratégicos</div></div>
+      <div class="stat reveal"><div class="v">5</div><div class="l">Sócios na estrutura</div></div>
+      <div class="stat reveal"><div class="v">∞</div><div class="l">Horizonte de longo prazo</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ GOVERNANÇA ============ -->
+<section class="gov" id="governanca">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Governança & Estrutura Societária</span>
+      <h2>Capital familiar, <i>gestão profissional</i>.</h2>
+    </div>
+    <div class="gov-grid">
+      <div class="reveal">
+        <p>A MBLima Holding é uma holding familiar. Sua estrutura societária é composta por dois sócios fundadores — os pilares do grupo — e pela próxima geração da família, assegurando continuidade, alinhamento de propósito e visão de perpetuidade.</p>
+        <p>A governança separa propriedade e gestão: as decisões estratégicas e de alocação de capital cabem à holding, enquanto cada empresa controlada conta com liderança executiva especializada e prestação de contas estruturada.</p>
+        <p>Esse desenho protege o patrimônio do grupo, organiza a sucessão e cria um ambiente de decisões responsáveis e de longo prazo.</p>
+      </div>
+      <div class="reveal">
+        <ul class="gov-list">
+          <li><span class="who">Sócio Fundador — Pilar I</span><span class="role">Sócio · Conselho</span></li>
+          <li><span class="who">Sócia Fundadora — Pilar II</span><span class="role">Sócia · Conselho</span></li>
+          <li><span class="who">Próxima Geração</span><span class="role">3 sócios herdeiros</span></li>
+          <li><span class="who">Comitê de Investimentos</span><span class="role">Alocação de capital</span></li>
+          <li><span class="who">Gestão Executiva</span><span class="role">Por empresa controlada</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTATO ============ -->
+<section class="contact" id="contato">
+  <div class="wrap">
+    <div class="ct-grid">
+      <div class="reveal">
+        <span class="eyebrow">Contato</span>
+        <h2>Vamos <i>conversar</i>.</h2>
+        <p class="lead">Fundadores, investidores e parceiros estratégicos podem entrar em contato com a holding. Avaliamos propostas de investimento, parcerias e aquisições no nosso radar de setores.</p>
+        <div class="ct-info">
+          <div class="row">
+            <span>Razão Social</span>
+            <b>MBLima Holding S/A</b>
+            <p>CNPJ 60.395.874/0001-17</p>
+          </div>
+          <div class="row">
+            <span>Sede</span>
+            <b>Fortaleza · Ceará · Brasil</b>
+            <p>Rua Desembargador Lauro Nogueira, 1500 — Sala 310, Papicu, Fortaleza/CE, CEP 60176-065</p>
+          </div>
+          <div class="row">
+            <span>E-mail corporativo</span>
+            <b>alfredo@mblima.app.br</b>
+            <p>Relações institucionais e oportunidades de investimento</p>
+          </div>
+        </div>
+      </div>
+      <div class="reveal">
+        <div class="form">
+          <div class="field"><label>Nome</label><input type="text" id="f-nome" placeholder="Seu nome completo"></div>
+          <div class="field"><label>E-mail</label><input type="email" id="f-email" placeholder="seu@email.com"></div>
+          <div class="field"><label>Empresa / Projeto</label><input type="text" id="f-emp" placeholder="Nome do negócio"></div>
+          <div class="field"><label>Mensagem</label><textarea id="f-msg" placeholder="Conte brevemente sobre a oportunidade"></textarea></div>
+          <button onclick="enviar()">Enviar mensagem</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="wrap">
+    <div class="ft-top">
+      <div>
+        <div class="ft-brand">
+          <svg class="mark" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect x="16" y="16" width="68" height="68" rx="8" fill="none" stroke="#CDA873" stroke-width="3"/><rect x="29" y="58" width="6" height="12" fill="#CDA873"/><rect x="38" y="51" width="6" height="19" fill="#CDA873"/><rect x="47" y="44" width="6" height="26" fill="#CDA873"/><rect x="56" y="37" width="6" height="33" fill="#CDA873"/><rect x="65" y="30" width="6" height="40" fill="#B6894C"/>
+          </svg>
+          <div><b>MBLima Holding</b><span>Participações</span></div>
+        </div>
+        <p style="max-width:300px;margin-top:22px;color:#6B6253;font-size:13.5px">Holding de participações em saúde, ciências da vida e tecnologia. Investimos e construímos negócios de impacto duradouro.</p>
+      </div>
+      <div class="ft-cols">
+        <div class="ft-col">
+          <h5>Navegação</h5>
+          <a href="#sobre">Sobre</a>
+          <a href="#portfolio">Portfólio</a>
+          <a href="#tese">Tese de Investimento</a>
+          <a href="#governanca">Governança</a>
+          <a href="#contato">Contato</a>
+        </div>
+        <div class="ft-col">
+          <h5>Empresas</h5>
+          <p>Ita Clínica</p>
+          <p>Ita Vita</p>
+          <p>Vesália</p>
+        </div>
+        <div class="ft-col">
+          <h5>Institucional</h5>
+          <a href="privacidade.html">Política de Privacidade</a>
+          <a href="#contato">Relações com Investidores</a>
+          <a href="mailto:alfredo@mblima.app.br">alfredo@mblima.app.br</a>
+        </div>
+      </div>
+    </div>
+    <div class="ft-legal">
+      <div>© 2026 MBLima Holding S/A · CNPJ 60.395.874/0001-17 · Todos os direitos reservados.</div>
+      <div><a href="privacidade.html">Privacidade</a> · Fortaleza, Ceará — Brasil</div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const nav=document.getElementById('nav');
+  window.addEventListener('scroll',()=>{nav.classList.toggle('scrolled',window.scrollY>40)});
+
+  const io=new IntersectionObserver((es)=>{
+    es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})
+  },{threshold:.12});
+  document.querySelectorAll('.reveal').forEach((el,i)=>{
+    el.style.transitionDelay=(i%3)*90+'ms';io.observe(el);
+  });
+
+  function enviar(){
+    const n=document.getElementById('f-nome').value||'';
+    const e=document.getElementById('f-email').value||'';
+    const c=document.getElementById('f-emp').value||'';
+    const m=document.getElementById('f-msg').value||'';
+    const body=encodeURIComponent('Nome: '+n+'\nE-mail: '+e+'\nEmpresa/Projeto: '+c+'\n\n'+m);
+    window.location.href='mailto:alfredo@mblima.app.br?subject='+encodeURIComponent('Contato via site — '+n)+'&body='+body;
+  }
+</script>
+</body>
+</html>
